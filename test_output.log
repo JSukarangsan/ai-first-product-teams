@@ -1,0 +1,48 @@
+
+================================================================================
+  V2 AGENT UNIT TESTS
+================================================================================
+
+Testing: Writer V2, Curator V2, Reviewer V2
+Focus: Holistic content scope across all 5 content types
+
+✅ API key found
+
+
+================================================================================
+  TEST 1: Writer Agent V2 - Strategic Framework
+================================================================================
+
+📝 Testing strategic framework writing...
+Framework: Tooling & Agent Architecture (3-layer model)
+Expected: CPO-level decision model with strategic insights
+
+
+❌ Error during testing: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011CX6ggeevPs3PhLED8Dc3L'}
+
+Please check:
+  1. API key is valid
+  2. All agent files are present
+  3. Dependencies installed (pip install -r requirements.txt)
+Traceback (most recent call last):
+  File "/Users/jonsukarangsan/Documents/apps/AI for Product Teams Guide/test_agents_v2.py", line 448, in <module>
+    run_all_tests()
+  File "/Users/jonsukarangsan/Documents/apps/AI for Product Teams Guide/test_agents_v2.py", line 382, in run_all_tests
+    framework = test_writer_agent_v2()
+  File "/Users/jonsukarangsan/Documents/apps/AI for Product Teams Guide/test_agents_v2.py", line 38, in test_writer_agent_v2
+    framework = writer.write_strategic_framework(
+  File "/Users/jonsukarangsan/Documents/apps/AI for Product Teams Guide/agents/writer_agent_v2.py", line 324, in write_strategic_framework
+    return self.create_message(prompt, max_tokens=8000)
+  File "/Users/jonsukarangsan/Documents/apps/AI for Product Teams Guide/agents/base_agent.py", line 46, in create_message
+    response = self.client.messages.create(
+  File "/Users/jonsukarangsan/Library/Python/3.9/lib/python/site-packages/anthropic/_utils/_utils.py", line 275, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/jonsukarangsan/Library/Python/3.9/lib/python/site-packages/anthropic/resources/messages.py", line 638, in create
+    return self._post(
+  File "/Users/jonsukarangsan/Library/Python/3.9/lib/python/site-packages/anthropic/_base_client.py", line 1203, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+  File "/Users/jonsukarangsan/Library/Python/3.9/lib/python/site-packages/anthropic/_base_client.py", line 892, in request
+    return self._request(
+  File "/Users/jonsukarangsan/Library/Python/3.9/lib/python/site-packages/anthropic/_base_client.py", line 983, in _request
+    raise self._make_status_error_from_response(err.response) from None
+anthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011CX6ggeevPs3PhLED8Dc3L'}
