@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-First Product Teams Playbook - Preview</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <style>
+        /* Custom scrollbar styles */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+
+        /* Notion-like typography */
+        .notion-content {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol";
+        }
+
+        .notion-content h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 2rem 0 1rem 0;
+            line-height: 1.2;
+        }
+
+        .notion-content h2 {
+            font-size: 1.875rem;
+            font-weight: 600;
+            margin: 1.875rem 0 0.75rem 0;
+            line-height: 1.3;
+        }
+
+        .notion-content h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin: 1.5rem 0 0.5rem 0;
+            line-height: 1.3;
+        }
+
+        .notion-content h4 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin: 1.25rem 0 0.5rem 0;
+        }
+
+        .notion-content p {
+            margin: 1rem 0;
+            line-height: 1.75;
+            color: #37352f;
+        }
+
+        .notion-content ul, .notion-content ol {
+            margin: 0.75rem 0;
+            padding-left: 1.5rem;
+        }
+
+        .notion-content li {
+            margin: 0.25rem 0;
+            line-height: 1.7;
+        }
+
+        .notion-content strong {
+            font-weight: 600;
+        }
+
+        .notion-content code {
+            background: #f7f6f3;
+            padding: 0.125rem 0.375rem;
+            border-radius: 3px;
+            font-size: 0.875em;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+        }
+
+        .notion-content pre {
+            background: #f7f6f3;
+            padding: 1rem;
+            border-radius: 4px;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+
+        .notion-content pre code {
+            background: none;
+            padding: 0;
+        }
+
+        .notion-content blockquote {
+            border-left: 3px solid #000;
+            margin: 1rem 0;
+            padding-left: 1rem;
+            color: #6b7280;
+        }
+
+        .notion-content hr {
+            border: none;
+            border-top: 1px solid #e5e7eb;
+            margin: 2rem 0;
+        }
+
+        /* Sidebar toggle animation */
+        .sidebar-item {
+            transition: all 0.15s ease;
+        }
+
+        .rotate-90 {
+            transform: rotate(90deg);
+        }
+    </style>
+</head>
+<body class="bg-white h-screen overflow-hidden">
+    <div class="flex h-full">
+        <!-- Sidebar -->
+        <div id="sidebar" class="w-64 bg-gray-50 border-r border-gray-200 overflow-y-auto">
+            <div class="p-4 border-b border-gray-200">
+                <h1 class="text-lg font-semibold text-gray-900">AI-First Product Teams</h1>
+                <p class="text-xs text-gray-500 mt-1">Jon Sukarangsan</p>
+            </div>
+            <nav class="p-2" id="nav-tree">
+                <!-- Navigation will be populated by JavaScript -->
+            </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-1 overflow-y-auto">
+            <div class="max-w-4xl mx-auto p-8">
+                <div id="content" class="notion-content">
+                    <!-- Content will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Content structure representing your files
+        const contentStructure = {
+            "🏠 Home": {
+                file: "landing",
+                content: `# AI-First Product Teams Playbook
+
+Welcome to the comprehensive guide for building AI-first product teams. This playbook represents battle-tested frameworks and patterns from 50+ team transformations.
+
+## What You'll Find Here
+
+- **The 4 C's Framework** - Our core operating model for AI adoption
+- **Role Playbooks** - Detailed guides for AI-enhanced roles
+- **Technical Artifacts** - Working code, prompts, and configurations
+- **Implementation Guides** - Step-by-step transformation roadmaps
+
+## Start Here
+
+Choose your path based on your role or biggest challenge:
+
+- Product Managers → [AI Product Manager Playbook](#)
+- Designers → [AI Designer Playbook](#)
+- Engineers → [Context Engineering Library](#)
+- Leaders → [The 4 C's Framework](#)`
+            },
+            "📚 1. Operating Model": {
+                children: {
+                    "🎯 The 4 C's Framework": {
+                        file: "content-drafts/drafts/4cs-framework-draft.md",
+                        hasContent: true
+                    },
+                    "🌊 Context": {
+                        file: "context-detail",
+                        content: `# Context: How Information Flows
+
+The accessibility and organization of your team's knowledge—research insights, design systems, code patterns, product decisions, customer data.
+
+## Coming Soon
+- Detailed implementation guide
+- Context engineering patterns
+- Tool configurations
+- Case studies`
+                    },
+                    "🛠 Craft": {
+                        file: "craft-detail",
+                        content: `# Craft: How Work Gets Done
+
+The tools and practical AI techniques that drive excellence—prompting, reviewing, chaining, workflow design.
+
+## Coming Soon
+- Prompting templates library
+- Review protocols
+- Chaining strategies
+- Tool selection guide`
+                    },
+                    "🤝 Coordination": {
+                        file: "coordination-detail",
+                        content: `# Coordination: How Teams Align
+
+The processes that turn specialized work into team progress—cross-team handoffs, decision workflows, status updates.
+
+## Coming Soon
+- Workflow automation patterns
+- Handoff optimization
+- Decision acceleration
+- Status automation`
+                    },
+                    "📈 Capability": {
+                        file: "capability-detail",
+                        content: `# Capability: How People and Teams Grow
+
+The evolution of roles, responsibilities, and career paths to fully leverage AI.
+
+## Coming Soon
+- Role evolution guides
+- Skill development paths
+- Growth ladder updates
+- Culture transformation`
+                    }
+                }
+            },
+            "👥 2. Role Playbooks": {
+                children: {
+                    "🚀 AI Product Manager": {
+                        file: "content-drafts/ai-product-manager-playbook.md",
+                        hasContent: true
+                    },
+                    "🎨 AI Designer": {
+                        file: "content-drafts/ai-designer-playbook.md",
+                        hasContent: true
+                    },
+                    "⚙️ AI Ops Engineer": {
+                        file: "ai-ops-playbook",
+                        content: `# AI Ops Engineer Playbook
+
+## Role Overview
+The AI Ops Engineer bridges ML operations and traditional DevOps, ensuring AI systems run reliably in production.
+
+## Coming Soon
+- Full role definition
+- Responsibilities matrix
+- Skill requirements
+- Tool stack
+- Growth paths`
+                    },
+                    "🔮 Prompt Engineer": {
+                        file: "prompt-engineer-playbook",
+                        content: `# Prompt Engineer Playbook
+
+## Role Overview
+The Prompt Engineer designs and maintains the instruction sets that power AI agents across the organization.
+
+## Coming Soon
+- Core competencies
+- Prompt pattern library
+- Testing protocols
+- Version control strategies
+- Career progression`
+                    },
+                    "🛸 Forward Deployed Engineer": {
+                        file: "fde-playbook",
+                        content: `# Forward Deployed Engineer Playbook
+
+## Role Overview
+The FDE works directly with teams to implement AI solutions, bridging product and engineering.
+
+## Coming Soon
+- Role responsibilities
+- Technical requirements
+- Stakeholder management
+- Implementation patterns
+- Success metrics`
+                    }
+                }
+            },
+            "🧩 3. Technical Library": {
+                children: {
+                    "📝 Context Engineering": {
+                        file: "content-drafts/context-engineering-library.md",
+                        hasContent: true
+                    },
+                    "🤖 8 Agentic Patterns": {
+                        file: "content-drafts/drafts/8-agentic-patterns-draft-v1.md",
+                        hasContent: true
+                    },
+                    "🏗 Tooling Architecture": {
+                        file: "content-drafts/drafts/tooling-architecture-draft-v1.md",
+                        hasContent: true
+                    },
+                    "🎯 Claude Skills": {
+                        file: "claude-skills",
+                        content: `# Claude Skills Collection
+
+## Available Skills
+- Competitor Analysis Agent
+- User Research Synthesizer
+- PRD Generator
+- Design System Validator
+- Code Review Assistant
+
+## Coming Soon
+Full skill library with:
+- SKILL.md files
+- Configuration templates
+- Usage examples
+- Customization guides`
+                    },
+                    "🔄 Workflow Templates": {
+                        file: "workflow-templates",
+                        content: `# Workflow Templates
+
+## Available Workflows
+- Design to Code Pipeline
+- Research to Insights
+- Issue Triage Automation
+- Release Management
+
+## Coming Soon
+- Detailed implementation guides
+- Tool configurations
+- Integration patterns
+- ROI calculations`
+                    }
+                }
+            },
+            "🚀 4. Implementation": {
+                children: {
+                    "📊 Maturity Assessment": {
+                        file: "maturity-assessment",
+                        content: `# AI Maturity Assessment Framework
+
+## Assessment Dimensions
+1. Context Maturity (Level 1-4)
+2. Craft Maturity (Level 1-4)
+3. Coordination Maturity (Level 1-4)
+4. Capability Maturity (Level 1-4)
+
+## Coming Soon
+- Self-assessment tool
+- Benchmarking data
+- Gap analysis templates
+- Improvement roadmaps`
+                    },
+                    "🗓 90-Day Roadmap": {
+                        file: "90-day-roadmap",
+                        content: `# 90-Day AI Transformation Roadmap
+
+## Phase 1: Foundation (Days 1-30)
+- Assess current state
+- Quick wins
+- Team alignment
+
+## Phase 2: Implementation (Days 31-60)
+- Deploy first agents
+- Standardize workflows
+- Measure impact
+
+## Phase 3: Scale (Days 61-90)
+- Expand coverage
+- Refine processes
+- Plan next phase
+
+## Coming Soon
+- Detailed day-by-day plan
+- Success metrics
+- Common pitfalls
+- Resource requirements`
+                    },
+                    "🛠 Tool Stack Guide": {
+                        file: "tool-stack",
+                        content: `# AI Tool Stack Recommendations
+
+## Core Tools
+- **Context**: Claude Projects, Notion AI
+- **Craft**: Cursor, GitHub Copilot
+- **Coordination**: Zapier AI, Make
+- **Capability**: [Custom training platform]
+
+## Coming Soon
+- Tool comparison matrix
+- Integration patterns
+- Cost analysis
+- Migration guides`
+                    },
+                    "📈 Success Metrics": {
+                        file: "success-metrics",
+                        content: `# Measuring AI Transformation Success
+
+## Key Metrics
+- Velocity improvements
+- Quality indicators
+- Team satisfaction
+- ROI calculations
+
+## Coming Soon
+- Measurement frameworks
+- Dashboard templates
+- Reporting guides
+- Benchmarking data`
+                    }
+                }
+            },
+            "📚 5. Resources": {
+                children: {
+                    "📖 Case Studies": {
+                        file: "case-studies",
+                        content: `# Case Studies
+
+## Featured Transformations
+- **Notion**: Template generation automation
+- **Linear**: Issue triage with AI
+- **Superhuman**: Design-to-code pipeline
+- **Vercel**: AI-enhanced engineering roles
+
+## Coming Soon
+- Detailed case writeups
+- Lessons learned
+- Implementation timelines
+- ROI analysis`
+                    },
+                    "🎓 Course Materials": {
+                        file: "course-materials",
+                        content: `# AI for Product Teams Course
+
+## Course Modules
+1. Foundation: Understanding AI capabilities
+2. Strategy: The 4 C's Framework
+3. Implementation: Building your first agents
+4. Scale: Organization-wide transformation
+
+## Coming Soon
+- Full course materials
+- Video tutorials
+- Exercises
+- Certification program`
+                    },
+                    "💬 Community": {
+                        file: "community",
+                        content: `# Community & Support
+
+## Join the Community
+- Slack workspace for practitioners
+- Weekly office hours
+- Case study sharing
+- Implementation support
+
+## Coming Soon
+- Community launch
+- Event calendar
+- Resource library
+- Partner network`
+                    }
+                }
+            }
+        };
+
+        // File content cache (we'll load actual files here)
+        const fileCache = {};
+
+        // Load markdown file
+        async function loadMarkdownFile(filepath) {
+            if (fileCache[filepath]) {
+                return fileCache[filepath];
+            }
+
+            try {
+                const response = await fetch(filepath);
+                if (response.ok) {
+                    const text = await response.text();
+                    fileCache[filepath] = text;
+                    return text;
+                }
+            } catch (error) {
+                console.log(`Could not load ${filepath}`);
+            }
+            return null;
+        }
+
+        // Render navigation tree
+        function renderNavTree(structure, container, level = 0) {
+            Object.entries(structure).forEach(([key, value]) => {
+                const item = document.createElement('div');
+                item.className = 'sidebar-item';
+
+                if (value.children) {
+                    // Folder with children
+                    const folder = document.createElement('div');
+                    folder.className = `flex items-center px-2 py-1.5 hover:bg-gray-100 rounded cursor-pointer select-none ${level === 0 ? 'font-medium' : ''}`;
+                    folder.style.paddingLeft = `${level * 12 + 8}px`;
+
+                    const arrow = document.createElement('span');
+                    arrow.className = 'mr-1 text-gray-400 transition-transform text-xs';
+                    arrow.innerHTML = '▶';
+
+                    const text = document.createElement('span');
+                    text.className = 'text-sm text-gray-700';
+                    text.textContent = key;
+
+                    folder.appendChild(arrow);
+                    folder.appendChild(text);
+
+                    const childContainer = document.createElement('div');
+                    childContainer.className = 'hidden';
+
+                    folder.addEventListener('click', () => {
+                        childContainer.classList.toggle('hidden');
+                        arrow.classList.toggle('rotate-90');
+                    });
+
+                    item.appendChild(folder);
+                    item.appendChild(childContainer);
+
+                    renderNavTree(value.children, childContainer, level + 1);
+                } else {
+                    // Leaf node (page)
+                    const page = document.createElement('div');
+                    page.className = `px-2 py-1.5 hover:bg-gray-100 rounded cursor-pointer text-sm text-gray-600 hover:text-gray-900`;
+                    page.style.paddingLeft = `${level * 12 + 20}px`;
+                    page.textContent = key;
+
+                    page.addEventListener('click', async () => {
+                        // Remove active state from all pages
+                        document.querySelectorAll('.bg-blue-50').forEach(el => {
+                            el.classList.remove('bg-blue-50', 'text-blue-600');
+                            el.classList.add('text-gray-600');
+                        });
+
+                        // Add active state to clicked page
+                        page.classList.add('bg-blue-50', 'text-blue-600');
+                        page.classList.remove('text-gray-600');
+
+                        // Load content
+                        await loadContent(value);
+                    });
+
+                    item.appendChild(page);
+                }
+
+                container.appendChild(item);
+            });
+        }
+
+        // Load and display content
+        async function loadContent(pageData) {
+            const contentDiv = document.getElementById('content');
+
+            if (pageData.hasContent && pageData.file) {
+                // Load from file
+                const content = await loadMarkdownFile(pageData.file);
+                if (content) {
+                    contentDiv.innerHTML = marked.parse(content);
+                } else {
+                    contentDiv.innerHTML = `<h1>Loading Error</h1><p>Could not load file: ${pageData.file}</p>`;
+                }
+            } else if (pageData.content) {
+                // Use inline content
+                contentDiv.innerHTML = marked.parse(pageData.content);
+            } else {
+                // Placeholder
+                contentDiv.innerHTML = `<h1>Content Not Found</h1><p>This page is not yet available.</p>`;
+            }
+
+            // Scroll to top of content
+            contentDiv.parentElement.parentElement.scrollTop = 0;
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Render navigation
+            const navTree = document.getElementById('nav-tree');
+            renderNavTree(contentStructure, navTree);
+
+            // Load home page by default
+            await loadContent(contentStructure["🏠 Home"]);
+
+            // Expand first folder by default
+            const firstFolder = navTree.querySelector('.sidebar-item');
+            if (firstFolder) {
+                const arrow = firstFolder.querySelector('span');
+                const childContainer = firstFolder.querySelector('div:last-child');
+                if (arrow && childContainer) {
+                    arrow.classList.add('rotate-90');
+                    childContainer.classList.remove('hidden');
+                }
+            }
+        });
+    </script>
+</body>
+</html>
